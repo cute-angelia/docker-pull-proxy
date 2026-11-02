@@ -1,1 +1,1 @@
-ghcr.io/docling-project/docling-rs-serve:v2.62.0 registry.cn-hangzhou.aliyuncs.com/mybest/docling-rs-serve:latest
+ghcr.io/bluebabes/docling-rs-serve:nas-j4125 registry.cn-hangzhou.aliyuncs.com/mybest/docling-rs-serve:nas-j4125
