@@ -39,6 +39,7 @@ mysql:8.2.0 registry.cn-hangzhou.aliyuncs.com/mybest/mysql:8.2.0
 
 # ⭐ redis 
 redis:7.2.0-alpine registry.cn-hangzhou.aliyuncs.com/mybest/redis:7.2.0-alpine
+redis:7.2.17-alpine registry.cn-hangzhou.aliyuncs.com/mybest/redis:7.2.17-alpine
 
 # ⭐ meilisearch 美丽搜索
 getmeili/meilisearch:v1.19.1 registry.cn-hangzhou.aliyuncs.com/mybest/meilisearch:v1.19.1

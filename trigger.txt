@@ -1,1 +1,1 @@
-postgres:18-alpine registry.cn-hangzhou.aliyuncs.com/mybest/postgres:18-alpine
+redis:7.2.17-alpine registry.cn-hangzhou.aliyuncs.com/mybest/redis:7.2.17-alpine
