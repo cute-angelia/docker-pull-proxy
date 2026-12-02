@@ -126,3 +126,6 @@ uozi/nginx-ui registry.cn-hangzhou.aliyuncs.com/mybest/nginx_ui:latest
 
 # docling 转文档
 ghcr.io/docling-project/docling-rs-serve:v2.62.0 registry.cn-hangzhou.aliyuncs.com/mybest/docling-rs-serve:latest
+
+#postgre
+postgres:18-alpine registry.cn-hangzhou.aliyuncs.com/mybest/postgres:18-alpine
