@@ -1,1 +1,1 @@
-ghcr.io/cute-angelia/czsc-api:sha-f8908de registry.cn-hangzhou.aliyuncs.com/mybest/czsc-api
+ghcr.io/cute-angelia/czsc-api:sha-f8908de registry.cn-hangzhou.aliyuncs.com/mybest/czsc-api:latest
