@@ -130,3 +130,6 @@ ghcr.io/docling-project/docling-rs-serve:v2.62.0 registry.cn-hangzhou.aliyuncs.c
 
 #postgre 18
 postgres:18-alpine registry.cn-hangzhou.aliyuncs.com/mybest/postgres:18-alpine
+
+# czsc-api
+# ghcr.io/cute-angelia/czsc-api:sha-f8908de registry.cn-hangzhou.aliyuncs.com/mybest/czsc-api:latest
