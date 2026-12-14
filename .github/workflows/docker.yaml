@@ -10,7 +10,7 @@ env:
   REGISTRY: registry.cn-hangzhou.aliyuncs.com
   ALIYUN_REGISTRY_USER: "${{ secrets.ALIYUN_REGISTRY_USER }}"
   ALIYUN_REGISTRY_PASSWORD: "${{ secrets.ALIYUN_REGISTRY_PASSWORD }}"
-  MM_NOTIFY_URL: "${{ secrets.MM_NOTIFY_URL }}"
+  FEISHU_WEBHOOK_URL: "${{ secrets.FEISHU_WEBHOOK_URL }}"
 
 jobs:
 
@@ -26,14 +26,15 @@ jobs:
 
     - name: Build and push image to ACR EE
       run: |
-        docker login -u $ALIYUN_REGISTRY_USER -p $ALIYUN_REGISTRY_PASSWORD $REGISTRY
+        docker login -u "$ALIYUN_REGISTRY_USER" -p "$ALIYUN_REGISTRY_PASSWORD" "$REGISTRY"
         sh pull.sh
-        data=`cat trigger.txt`
+        data=$(cat trigger.txt)
 
-        if [ $MM_NOTIFY_URL ];then
-          curl  -H 'Content-Type: application/json' \
-            -d "{\"msgtype\": \"text\",\"text\": {\"content\":\"同步成功 $data \"}}" \
-            $MM_NOTIFY_URL
+        if [ -n "$FEISHU_WEBHOOK_URL" ]; then
+          payload=$(jq -n --arg text "同步成功 $data" '{msg_type: "text", content: {text: $text}}')
+          curl -fsS -X POST -H 'Content-Type: application/json' \
+            -d "$payload" \
+            "$FEISHU_WEBHOOK_URL"
         else
-          echo 'MM_NOTIFY_URL not set'
+          echo 'FEISHU_WEBHOOK_URL not set'
         fi
