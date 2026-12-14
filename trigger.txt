@@ -1,1 +1,1 @@
-redis:7.2.17-alpine registry.cn-hangzhou.aliyuncs.com/mybest/redis:7.2.17-alpine
+ghcr.io/cute-angelia/czsc-api:sha-13b1a7b registry.cn-hangzhou.aliyuncs.com/mybest/czsc-api
