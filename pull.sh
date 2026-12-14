@@ -1,25 +1,21 @@
-# docker pull
-# 如果需要特定架构镜像可以手动指定  --platform linux/arm64 , linux/amd64 , linux/arm/v7 等信息
-# 查看当前镜像架构信息
-# docker image inspect homeassistant/home-assistant:2024.6  | grep Architectur
-# "Architecture": "arm64",
+#!/bin/sh
+set -eu
 
-# 不指定 cpu 架构
-cat trigger.txt |awk '{print "docker pull " $1} '
-cat trigger.txt |awk '{print "docker pull " $1} '| sh
+# 默认同步 amd64；如需 arm64 可改为 arm64
+ARCH="${ARCH:-amd64}"
 
-#指定 cpu 架构
-# cat trigger.txt |awk '{print "docker pull --platform linux/arm64 " $1} '
-# cat trigger.txt |awk '{print "docker pull --platform linux/arm64 " $1} '| sh
+tr -d '\r' < trigger.txt | while read -r src dst _; do
+  case "$src" in
+    ""|\#*) continue ;;
+  esac
+  [ -n "$dst" ] || continue
 
-# inspect Architectur
-# cat trigger.txt |awk '{print "docker image inspect  " $1 "| grep Architectur" } '
-# cat trigger.txt |awk '{print "docker image inspect  " $1 "| grep Architectur" } '| sh
-
-# docker tag
-cat trigger.txt |awk '{print "docker tag "$1 " " $2} '
-cat trigger.txt |awk '{print "docker tag "$1 " " $2} '| sh
-
-# docker push
-cat trigger.txt |awk '{print "docker push " $2} '
-cat trigger.txt |awk '{print "docker push " $2} '| sh
+  echo "Syncing $src -> $dst (linux/$ARCH)"
+  skopeo copy \
+    --override-os linux \
+    --override-arch "$ARCH" \
+    --format v2s2 \
+    --dest-creds "${ALIYUN_REGISTRY_USER}:${ALIYUN_REGISTRY_PASSWORD}" \
+    "docker://${src}" \
+    "docker://${dst}"
+done

@@ -18,15 +18,16 @@ jobs:
     name: Pull
     runs-on: ubuntu-latest
     steps:
-    - name: Setup Docker buildx
-      uses: docker/setup-buildx-action@79abd3f86f79a9d68a23c75a09a9a85889262adf
-
     - name: Check out code
-      uses: actions/checkout@v2
+      uses: actions/checkout@v4
 
-    - name: Build and push image to ACR EE
+    - name: Install skopeo
       run: |
-        docker login -u "$ALIYUN_REGISTRY_USER" -p "$ALIYUN_REGISTRY_PASSWORD" "$REGISTRY"
+        sudo apt-get update
+        sudo apt-get install -y skopeo
+
+    - name: Sync image to ACR EE
+      run: |
         sh pull.sh
         data=$(cat trigger.txt)
 
