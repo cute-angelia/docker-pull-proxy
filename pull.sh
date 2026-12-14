@@ -1,7 +1,6 @@
 #!/bin/sh
 set -eu
 
-# 默认同步 amd64；如需 arm64 可改为 arm64
 ARCH="${ARCH:-amd64}"
 
 tr -d '\r' < trigger.txt | {
@@ -15,14 +14,24 @@ tr -d '\r' < trigger.txt | {
       continue
     fi
 
-    echo "Syncing $src -> $dst (linux/$ARCH)"
+    tmpdir=$(mktemp -d)
+    echo "1/2 Pulling $src (linux/$ARCH)..."
     skopeo copy \
+      --retry-times 3 \
       --override-os linux \
       --override-arch "$ARCH" \
+      "docker://${src}" \
+      "dir:${tmpdir}" </dev/null
+
+    echo "2/2 Pushing $dst (v2s2)..."
+    skopeo copy \
+      --retry-times 3 \
       --format v2s2 \
       --dest-creds "${ALIYUN_REGISTRY_USER}:${ALIYUN_REGISTRY_PASSWORD}" \
-      "docker://${src}" \
+      "dir:${tmpdir}" \
       "docker://${dst}" </dev/null
+
+    rm -rf "$tmpdir"
     synced=$((synced + 1))
   done
 
